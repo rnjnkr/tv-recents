@@ -2,12 +2,40 @@
 <resources>
     <string name="app_name">Recents</string>
     <string name="service_description">Hold Home to open the app switcher. Tap Home to go to the Home screen.</string>
-    <string name="setup_instructions">Open Accessibility settings and enable Recents. Then hold Home to open the app switcher.</string>
-    <string name="open_accessibility_settings">Open Accessibility settings</string>
-    <string name="service_enabled">Service enabled</string>
-    <string name="service_not_enabled">Service not enabled</string>
-    <string name="key_filter_warning">May intercept remote buttons too: %1$s</string>
+    <string name="setup_headline">Jump right back.</string>
+    <string name="setup_remote_hint">HOLD HOME  /  Switch apps\nTAP HOME   /  TV launcher</string>
+    <string name="setup_remote_title">Home shortcut</string>
+    <string name="setup_remote_on">Choose a card with the D-pad and press OK.</string>
+    <string name="setup_remote_off">Turn on Recents in Accessibility to use the Home shortcut.</string>
+    <string name="setup_status_on">On</string>
+    <string name="setup_status_off">Off</string>
+    <string name="setup_status_description">%1$s, %2$s</string>
+    <string name="open_accessibility_settings">Accessibility settings</string>
+    <string name="key_filter_warning">%1$s may handle Home first.</string>
     <string name="no_recent_apps">No recent apps yet</string>
     <string name="app_info">App info</string>
     <string name="remove_from_list">Remove from list</string>
+    <string name="force_stop">Force stop</string>
+    <string name="restart_app">Restart app</string>
+    <string name="app_stop_in_progress">Wait for the app to stop.</string>
+    <string name="pin_app">Pin app</string>
+    <string name="unpin_app">Unpin app</string>
+    <string name="pin_limit">You can pin up to %1$d apps.</string>
+    <string name="pinned_badge">Pinned</string>
+    <string name="pinned_card_description">%1$s, pinned</string>
+    <string name="stopped_pinned_card_description">%1$s, pinned, stopped</string>
+    <string name="recents_setup">Recents setup</string>
+    <string name="setup_byline">Built by @rnjnkr</string>
+    <string name="github_profile">github.com/rnjnkr</string>
+    <string name="github_profile_qr">QR code for github.com/rnjnkr</string>
+    <string name="recents_source_code">Recents source code</string>
+    <string name="recents_source_url" translatable="false">https://github.com/rnjnkr/tv-recents</string>
+    <string name="browser_unavailable">No browser is available on this TV.</string>
+    <string name="force_stop_success">App stopped</string>
+    <string name="app_stopped_description">%1$s stopped</string>
+    <string name="stopped_badge">Stopped</string>
+    <string name="stopped_card_description">%1$s, stopped</string>
+    <string name="force_stop_not_confirmed">Couldn’t confirm the app stopped.</string>
+    <string name="force_stop_authorization_required">Local ADB needs approval. Open Recents setup to test it.</string>
+    <string name="force_stop_failed">Couldn’t force stop the app. Check local ADB in Recents setup.</string>
 </resources>

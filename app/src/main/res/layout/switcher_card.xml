@@ -55,6 +55,40 @@
     </LinearLayout>
     </FrameLayout>
 
+    <TextView
+        android:id="@+id/card_pinned"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginEnd="5dp"
+        android:layout_marginTop="5dp"
+        android:background="@drawable/switcher_stopped_badge"
+        android:fontFamily="sans-serif-medium"
+        android:importantForAccessibility="no"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="@string/pinned_badge"
+        android:textColor="@color/switcher_menu_white"
+        android:textSize="11sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/card_stopped"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="5dp"
+        android:layout_marginBottom="5dp"
+        android:background="@drawable/switcher_stopped_badge"
+        android:fontFamily="sans-serif-medium"
+        android:importantForAccessibility="no"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="@string/stopped_badge"
+        android:textColor="@color/switcher_menu_white"
+        android:textSize="11sp"
+        android:visibility="gone" />
+
     <!-- Per-side margins: a negative layout_margin shorthand is silently ignored. -->
     <FrameLayout
         android:id="@+id/card_glow"

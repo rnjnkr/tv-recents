@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_adb_on_hint">Hold OK on a card to find Force stop.</string>
+    <string name="local_adb_off_hint">To stop apps from the switcher, enable local ADB on port 5555.</string>
+    <string name="local_adb_approval_hint">Match this fingerprint in Android’s prompt. Select Always allow from this computer, then Allow.</string>
+    <string name="local_adb_enable">Enable Force stop</string>
+    <string name="local_adb_test">Test ADB</string>
+    <string name="local_adb_connect">Connect to local ADB</string>
+    <string name="local_adb_disable">Turn off</string>
+    <string name="local_adb_disable_description">Turn off Force stop</string>
+    <string name="local_adb_fingerprint">ADB key fingerprint\n%1$s</string>
+    <string name="local_adb_preparing_key">Preparing the ADB key…</string>
+    <string name="local_adb_checking">Checking local ADB…</string>
+    <string name="local_adb_verified">Local ADB connection verified</string>
+    <string name="local_adb_authorization_required">Try again and select Always allow from this computer when Android asks for approval.</string>
+    <string name="local_adb_check_failed">Couldn’t verify local ADB. Check that the TV is listening on port 5555.</string>
+</resources>

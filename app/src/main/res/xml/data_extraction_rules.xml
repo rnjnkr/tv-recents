@@ -2,8 +2,10 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="mru.xml" />
+        <exclude domain="sharedpref" path="local_adb.xml" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="mru.xml" />
+        <exclude domain="sharedpref" path="local_adb.xml" />
     </device-transfer>
 </data-extraction-rules>

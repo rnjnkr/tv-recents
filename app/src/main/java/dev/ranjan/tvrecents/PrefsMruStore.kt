@@ -11,4 +11,10 @@ class PrefsMruStore(context: Context) : MruStore {
     override fun save(packages: List<String>) {
         prefs.edit().putString("packages", MruCodec.encode(packages)).apply()
     }
+
+    override fun loadPins(): List<String> = MruCodec.decode(prefs.getString("pinned_packages", null))
+
+    override fun savePins(packages: List<String>) {
+        prefs.edit().putString("pinned_packages", MruCodec.encode(packages)).apply()
+    }
 }

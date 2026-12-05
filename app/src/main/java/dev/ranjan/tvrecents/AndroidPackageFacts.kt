@@ -9,13 +9,15 @@ import android.view.inputmethod.InputMethodManager
 class AndroidPackageFacts(context: Context) : PackageFacts {
     private val pm = context.packageManager
     private val inputMethods = context.getSystemService(InputMethodManager::class.java)
-    private var homePackages = emptySet<String>()
+    private var homeActivities = emptyMap<String, List<String>>()
 
-    override fun isHome(pkg: String): Boolean {
-        if (pkg in homePackages) return true
-        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-        homePackages = pm.queryIntentActivities(intent, 0).map { it.activityInfo.packageName }.toSet()
-        return pkg in homePackages
+    override fun isHome(pkg: String, cls: String): Boolean {
+        if (pkg !in homeActivities) {
+            val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+            homeActivities = pm.queryIntentActivities(intent, 0)
+                .groupBy({ it.activityInfo.packageName }, { it.activityInfo.name })
+        }
+        return homeActivities[pkg]?.any { matchesHomeActivity(it, cls) } == true
     }
 
     override fun isIme(pkg: String): Boolean =
@@ -28,3 +30,7 @@ class AndroidPackageFacts(context: Context) : PackageFacts {
         false
     }
 }
+
+// Settings can provide Android's boot-time fallback without being the launcher.
+internal fun matchesHomeActivity(homeClass: String, windowClass: String): Boolean =
+    homeClass.substringAfterLast('.') != "FallbackHome" || windowClass == homeClass

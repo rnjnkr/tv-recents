@@ -1,42 +1,241 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="32dp">
+    android:background="@drawable/setup_background">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="@string/setup_instructions"
-        android:textSize="22sp" />
+    <ImageView
+        android:id="@+id/setup_hero_art"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/setup_evening_room" />
 
-    <Button
-        android:id="@+id/open_settings"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:focusable="true"
-        android:text="@string/open_accessibility_settings">
+    <View
+        android:id="@+id/setup_hero_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/setup_hero_scrim" />
 
-        <requestFocus />
-    </Button>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/service_status"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:textSize="18sp" />
+        <LinearLayout
+            android:id="@+id/setup_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:orientation="vertical"
+            android:paddingHorizontal="44dp"
+            android:paddingVertical="30dp">
 
-    <TextView
-        android:id="@+id/key_filter_warning"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:gravity="center"
-        android:textSize="18sp"
-        android:visibility="gone" />
-</LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="9dp"
+                        android:drawableStart="@drawable/setup_brand_mark"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center_vertical"
+                        android:text="@string/app_name"
+                        android:textColor="@color/setup_accent"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:accessibilityHeading="true"
+                        android:fontFamily="sans-serif-black"
+                        android:includeFontPadding="false"
+                        android:text="@string/setup_headline"
+                        android:textColor="@color/switcher_menu_white"
+                        android:textSize="60sp" />
+
+                    <TextView
+                        style="@style/SetupScreenCopy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="6dp"
+                        android:text="@string/setup_remote_hint"
+                        android:textSize="18sp" />
+                </LinearLayout>
+
+                <Space
+                    android:id="@+id/setup_hero_spacer"
+                    android:layout_width="348dp"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="24dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/setup_panels"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:divider="@drawable/setup_gap"
+                android:orientation="vertical"
+                android:showDividers="middle">
+
+                <LinearLayout
+                    style="@style/SetupScreenPanel"
+                    android:id="@+id/remote_panel">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/SetupScreenHeading"
+                            android:text="@string/setup_remote_title" />
+
+                        <TextView
+                            style="@style/SetupScreenStatus"
+                            android:id="@+id/service_status" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/SetupScreenCopy"
+                        android:id="@+id/service_guidance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:minHeight="42dp" />
+
+                    <TextView
+                        style="@style/SetupScreenCopy"
+                        android:id="@+id/key_filter_warning"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/setup_warning"
+                        android:visibility="gone" />
+
+                    <Button
+                        style="@style/SetupScreenAction"
+                        android:id="@+id/open_settings"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/open_accessibility_settings">
+
+                        <requestFocus />
+                    </Button>
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/SetupScreenPanel"
+                    android:id="@+id/force_stop_panel"
+                    android:background="@drawable/setup_utility">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/SetupScreenHeading"
+                            android:text="@string/force_stop" />
+
+                        <TextView
+                            style="@style/SetupScreenStatus"
+                            android:id="@+id/local_adb_status" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/SetupScreenCopy"
+                        android:id="@+id/local_adb_guidance"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:minHeight="42dp" />
+
+                    <LinearLayout
+                        android:id="@+id/local_adb_actions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:divider="@drawable/setup_gap"
+                        android:orientation="horizontal"
+                        android:showDividers="middle">
+
+                        <Button
+                            style="@style/SetupScreenAction"
+                            android:id="@+id/check_local_adb"
+                            android:text="@string/local_adb_enable" />
+
+                        <Button
+                            style="@style/SetupScreenAction"
+                            android:id="@+id/disable_local_adb"
+                            android:contentDescription="@string/local_adb_disable_description"
+                            android:text="@string/local_adb_disable"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/local_adb_reveal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            style="@style/SetupScreenCopy"
+                            android:id="@+id/local_adb_approval_guidance"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:accessibilityLiveRegion="polite"
+                            android:text="@string/local_adb_approval_hint" />
+
+                        <TextView
+                            android:id="@+id/local_adb_key_fingerprint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:accessibilityLiveRegion="polite"
+                            android:background="@drawable/setup_inset"
+                            android:fontFamily="monospace"
+                            android:padding="9dp"
+                            android:textColor="@color/setup_accent"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/SetupScreenCopy"
+                        android:id="@+id/local_adb_check_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button
+                style="@style/SetupScreenAction"
+                android:id="@+id/setup_byline"
+                android:layout_marginTop="14dp"
+                android:text="@string/setup_byline"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

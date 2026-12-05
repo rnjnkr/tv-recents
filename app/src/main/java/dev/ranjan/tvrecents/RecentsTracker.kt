@@ -5,7 +5,7 @@ enum class PackageKind { APP, HOME, IGNORE }
 
 /** Package lookups needed to recognize foreground apps. */
 interface PackageFacts {
-    fun isHome(pkg: String): Boolean
+    fun isHome(pkg: String, cls: String): Boolean
     fun isIme(pkg: String): Boolean
     fun isLaunchable(pkg: String): Boolean
 }
@@ -18,11 +18,13 @@ class PackageRules(
 ) {
     fun classify(pkg: String?, cls: String?): PackageKind {
         if (pkg == null || cls == null) return PackageKind.IGNORE
+        // Setup replaces the foreground app; our overlay windows do not.
+        if (pkg == ownPackage && cls == "dev.ranjan.tvrecents.SetupActivity") return PackageKind.HOME
         if (pkg == ownPackage || pkg == SYSTEM_UI || facts.isIme(pkg)) return PackageKind.IGNORE
         if (ignored.any { (name, prefix) -> pkg == name && cls.startsWith(prefix) }) return PackageKind.IGNORE
         if ("Dialog" in cls || "PopupWindow" in cls) return PackageKind.IGNORE
         // Checked before launchability: a launcher with no front door must still count as Home.
-        if (facts.isHome(pkg)) return PackageKind.HOME
+        if (facts.isHome(pkg, cls)) return PackageKind.HOME
         return if (facts.isLaunchable(pkg)) PackageKind.APP else PackageKind.IGNORE
     }
 
@@ -39,6 +41,8 @@ class PackageRules(
 interface MruStore {
     fun load(): List<String>
     fun save(packages: List<String>)
+    fun loadPins(): List<String>
+    fun savePins(packages: List<String>)
 }
 
 /** Encodes the ordered package list as one preference value. */
@@ -59,6 +63,7 @@ class RecentsTracker(
     private val keep: Int = 16,
 ) {
     private var packages = store.load().distinct().take(keep)
+    private var pins = store.loadPins().distinct().take(PIN_LIMIT)
 
     var currentForeground: String? = null
         private set
@@ -75,25 +80,51 @@ class RecentsTracker(
         }
     }
 
-    fun visible(limit: Int = 8): List<String> = packages.asSequence()
+    fun visible(limit: Int = 8): List<String> = (pins.asSequence() + packages.asSequence())
+        .distinct()
         .filter(facts::isLaunchable)
         .take(limit)
         .toList()
 
     fun remove(pkg: String) {
         update(packages.filterNot { it == pkg })
+        if (isPinned(pkg)) updatePins(pins - pkg)
     }
 
-    /** Selects the previous app when the first displayed card is already in front. */
-    fun initialFocusIndex(shown: List<String>): Int = when {
-        shown.isEmpty() -> -1
-        shown.size > 1 && shown[0] == currentForeground -> 1
-        else -> 0
+    fun isPinned(pkg: String): Boolean = pkg in pins
+
+    fun togglePin(pkg: String): Boolean {
+        val next = if (isPinned(pkg)) {
+            pins - pkg
+        } else {
+            val availablePins = pins.filter(facts::isLaunchable)
+            if (availablePins.size >= PIN_LIMIT || pkg !in packages || !facts.isLaunchable(pkg)) return false
+            availablePins + pkg
+        }
+        updatePins(next)
+        return true
+    }
+
+    private fun updatePins(next: List<String>) {
+        pins = next
+        store.savePins(next)
+    }
+
+    /** Starts on the most recent shown app other than the foreground, regardless of pin order. */
+    fun initialFocusIndex(shown: List<String>): Int {
+        val previous = packages.firstOrNull { it != currentForeground && it in shown }
+            ?: shown.firstOrNull { it != currentForeground }
+            ?: shown.firstOrNull()
+        return previous?.let(shown::indexOf) ?: -1
     }
 
     private fun update(next: List<String>) {
         if (next == packages) return
         packages = next
         store.save(next)
+    }
+
+    companion object {
+        const val PIN_LIMIT = 3
     }
 }

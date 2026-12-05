@@ -1,7 +1,9 @@
 package dev.ranjan.tvrecents
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Checks foreground tracking, persistence and focus using fake package facts and storage. */
@@ -9,7 +11,7 @@ class RecentsTrackerTest {
     private val store = FakeStore()
     private val unlaunchable = mutableSetOf<String>()
     private val facts = object : PackageFacts {
-        override fun isHome(pkg: String) = pkg == "home"
+        override fun isHome(pkg: String, cls: String) = pkg == "home"
         override fun isIme(pkg: String) = false
         override fun isLaunchable(pkg: String) = pkg !in unlaunchable
     }
@@ -116,12 +118,68 @@ class RecentsTrackerTest {
         assertNull(restored.currentForeground)
     }
 
+    @Test
+    fun pins_keepOrderAcrossAppUseAndRestore_withoutChangingQuickSwitch() {
+        window("a", "b", "c", "d")
+        assertTrue(tracker.togglePin("b"))
+        assertTrue(tracker.togglePin("a"))
+        window("c", "d")
+        val shown = tracker.visible()
+        assertEquals(listOf("b", "a", "d", "c"), shown)
+        assertEquals("c", shown[tracker.initialFocusIndex(shown)])
+        val restored = RecentsTracker(store, rules, facts)
+        assertEquals(shown, restored.visible())
+        assertTrue(restored.togglePin("b"))
+        assertEquals(listOf("a", "d", "c", "b"), restored.visible())
+    }
+
+    @Test
+    fun pins_outliveHistoryAndUnavailablePinsDoNotFillLimit() {
+        window("old", "b", "c", "d")
+        listOf("old", "b", "c").forEach { assertTrue(tracker.togglePin(it)) }
+        assertFalse(tracker.togglePin("d"))
+        window(*List(17) { "app$it" }.toTypedArray())
+        assertEquals(listOf("old", "b", "c"), tracker.visible().take(3))
+        unlaunchable.add("b")
+        assertTrue(tracker.togglePin("app16"))
+        assertEquals(listOf("old", "c", "app16"), tracker.visible().take(3))
+    }
+
+    @Test
+    fun remove_clearsPersistedPinAndRecentEntry() {
+        window("a", "b")
+        assertTrue(tracker.togglePin("a"))
+        tracker.remove("a")
+        val restored = RecentsTracker(store, rules, facts)
+        assertFalse(restored.isPinned("a"))
+        assertEquals(listOf("b"), restored.visible())
+    }
+
+    @Test
+    fun setup_clearsForegroundWithoutAddingItToRecents() {
+        window("a", "b")
+        tracker.onWindowChanged("recents", "dev.ranjan.tvrecents.SetupActivity")
+        assertNull(tracker.currentForeground)
+        assertEquals(listOf("b", "a"), tracker.visible())
+        assertEquals(0, tracker.initialFocusIndex(tracker.visible()))
+        assertTrue(canRemoveCard("b", tracker.currentForeground))
+        assertEquals(2, store.saves)
+
+        tracker.onWindowChanged("recents", "android.widget.FrameLayout")
+        assertNull(tracker.currentForeground)
+        window("b")
+        tracker.onWindowChanged("recents", "android.widget.FrameLayout")
+        assertEquals("b", tracker.currentForeground)
+        assertEquals(1, tracker.initialFocusIndex(tracker.visible()))
+    }
+
     private fun window(vararg packages: String) {
         packages.forEach { tracker.onWindowChanged(it, "MainActivity") }
     }
 
     private class FakeStore : MruStore {
         private var encoded: String? = null
+        private var encodedPins: String? = null
         var saves = 0
             private set
 
@@ -130,6 +188,12 @@ class RecentsTrackerTest {
         override fun save(packages: List<String>) {
             encoded = MruCodec.encode(packages)
             saves++
+        }
+
+        override fun loadPins() = MruCodec.decode(encodedPins)
+
+        override fun savePins(packages: List<String>) {
+            encodedPins = MruCodec.encode(packages)
         }
     }
 }

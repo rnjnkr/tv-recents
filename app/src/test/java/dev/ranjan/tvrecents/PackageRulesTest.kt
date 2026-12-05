@@ -6,7 +6,11 @@ import org.junit.Test
 /** Checks classification independently of Android package lookups. */
 class PackageRulesTest {
     private val facts = object : PackageFacts {
-        override fun isHome(pkg: String) = pkg == "com.google.android.apps.tv.launcherx"
+        override fun isHome(pkg: String, cls: String) = when (pkg) {
+            "com.google.android.apps.tv.launcherx" -> matchesHomeActivity("com.google.android.apps.tv.launcherx.home.HomeActivity", cls)
+            "com.android.tv.settings" -> matchesHomeActivity("com.android.tv.settings.system.FallbackHome", cls)
+            else -> false
+        }
         override fun isIme(pkg: String) = pkg == "keyboard"
         override fun isLaunchable(pkg: String) = pkg != "background"
     }
@@ -53,7 +57,13 @@ class PackageRulesTest {
     @Test
     fun quickSettings_ignore() {
         assertEquals(PackageKind.IGNORE, rules.classify("com.android.tv.settings", "android.widget.FrameLayout"))
-        assertEquals(PackageKind.APP, rules.classify("com.android.tv.settings", "SettingsActivity"))
+    }
+
+    @Test
+    fun settingsFallbackHome_doesNotHideFullSettings() {
+        val pkg = "com.android.tv.settings"
+        assertEquals(PackageKind.HOME, rules.classify(pkg, "$pkg.system.FallbackHome"))
+        assertEquals(PackageKind.APP, rules.classify(pkg, "$pkg.MainSettings"))
     }
 
     @Test
@@ -70,7 +80,7 @@ class PackageRulesTest {
     @Test
     fun launcherWithoutFrontDoor_stillHome() {
         val noFrontDoor = object : PackageFacts {
-            override fun isHome(pkg: String) = pkg == "launcher"
+            override fun isHome(pkg: String, cls: String) = pkg == "launcher"
             override fun isIme(pkg: String) = false
             override fun isLaunchable(pkg: String) = false
         }

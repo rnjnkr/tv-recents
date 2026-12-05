@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="switcher_menu_surface">#1E232C</color>
+    <color name="switcher_menu_white">#E8EAED</color>
+    <color name="switcher_menu_dark_text">#0E0E0F</color>
+    <color name="switcher_focus_outline">#0A84FF</color>
+    <color name="setup_accent">#D9FF4D</color>
+    <color name="setup_copy">#E0D4DD</color>
+    <color name="setup_panel">#2B2133</color>
+    <color name="setup_border">#65495F</color>
+    <color name="setup_warning">#FFD79E</color>
+</resources>
